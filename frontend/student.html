@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="style.css">
 
-<div class="container form-container">
+<div class="container stud-container">
   <h2>Submit Complaint</h2>
 
   <div class="input-group">
@@ -13,17 +13,34 @@
 
   <div class="input-group">
     <select id="priority" class="full-select">
-      <option value="Low">Low Priority</option>
-      <option value="Medium">Medium Priority</option>
-      <option value="High">High Priority</option>
+      <option value="Low Priority">Low Priority</option>
+      <option value="Medium Priority">Medium Priority</option>
+      <option value="High Priority">High Priority</option>
     </select>
   </div>
 
   <button onclick="submitComplaint()">Submit Complaint</button>
 
-  <button class="logout-btn" onclick="window.location.href='index.html'">
-    Logout
-  </button>
+  <hr style="margin:25px 0; border:1px solid rgba(255,255,255,0.2);">
+
+  <h3 style="margin-bottom:15px;">My Complaints</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Priority</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="myComplaints"></tbody>
+  </table>
+
+  <button class="logout-btn" onclick="logout()">Logout</button>
 </div>
 
 <script src="script.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", loadMyComplaints);
+</script>

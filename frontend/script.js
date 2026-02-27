@@ -19,10 +19,13 @@ async function register() {
     const data = await response.json();
 
     if (response.ok) {
-      alert("Registration Successful! Please login.");
-      window.location.href = "login.html";
-    } else {
-      alert(data.message || "Registration failed");
+  showMessage("Registration Successful! Redirecting to login...", "success");
+
+  setTimeout(() => {
+    window.location.href = "login.html";
+  }, 2000);
+}else {
+      showMessage(data.message || "Registration failed", "error");
     }
   } catch (error) {
     console.error(error);
@@ -43,20 +46,53 @@ async function login() {
     });
 
     const data = await response.json();
+    console.log("LOGIN RESPONSE:", data); 
 
     if (response.ok) {
-      if (data.role === "admin") {
-        window.location.href = "admin.html";
-      } else {
-        window.location.href = "student.html";
-      }
-    } else {
-      alert(data.message || "Login failed");
-    }
-  } catch (error) {
-    console.error(error);
-    alert("Server error");
+  localStorage.setItem("userName", data.name);
+  localStorage.setItem("userRole", data.role);
+  
+  if (data.role === "admin") {
+    window.location.href = "admin.html";
+  } else {
+    window.location.href = "student.html";
+    
+
   }
+} else {
+      showLoginMessage(data.message || "Login failed", "error");
+    }
+
+  }
+ 
+  catch (error) {
+    console.error(error);
+    showLoginMessage("Server error. Please try again.", "error");
+  }
+}
+function showMessage(message, type) {
+  const messageDiv = document.getElementById("registerMessage");
+  if (!messageDiv) return;
+
+  messageDiv.innerText = message;
+  messageDiv.className = "form-message " + type;
+  messageDiv.style.display = "block";
+
+  setTimeout(() => {
+    messageDiv.style.display = "none";
+  }, 5000);
+}
+function showLoginMessage(message, type) {
+  const messageDiv = document.getElementById("loginMessage");
+  if (!messageDiv) return;
+
+  messageDiv.innerText = message;
+  messageDiv.className = "form-message " + type;
+  messageDiv.style.display = "block";
+
+  setTimeout(() => {
+    messageDiv.style.display = "none";
+  }, 5000);
 }
 
 /* ================= SUBMIT COMPLAINT ================= */
@@ -66,7 +102,7 @@ async function submitComplaint() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        studentName: "Student",
+        studentName: localStorage.getItem("userName"),
         category: document.getElementById("category").value,
         description: document.getElementById("description").value,
         priority: document.getElementById("priority").value
@@ -74,9 +110,10 @@ async function submitComplaint() {
     });
 
     if (response.ok) {
-      alert("Complaint submitted successfully!");
+      
       document.getElementById("category").value = "";
       document.getElementById("description").value = "";
+       loadMyComplaints();
     } else {
       alert("Submission failed");
     }
@@ -165,4 +202,38 @@ function applyFilters() {
   }
 
   displayComplaints(filtered);
+}
+
+/* ================= LOAD STUDENT COMPLAINTS ================= */
+
+async function loadMyComplaints() {
+  const res = await fetch(`${API}/complaints`);
+  const data = await res.json();
+
+  const currentUser = localStorage.getItem("userName");
+
+  const myData = data.filter(c => c.studentName === currentUser);
+
+  let rows = "";
+
+  myData.forEach(c => {
+    rows += `
+      <tr>
+        <td>${c.category}</td>
+        <td>${c.description}</td>
+        <td>${c.priority}</td>
+        <td>
+          ${c.status === "Pending" 
+            ? `<span style="color:orange;">Pending</span>`
+            : `<span style="color:lightgreen;">Resolved</span>`}
+        </td>
+      </tr>
+    `;
+  });
+
+  document.getElementById("myComplaints").innerHTML = rows;
+}
+function logout() {
+  localStorage.clear();
+  window.location.href = "index.html";
 }

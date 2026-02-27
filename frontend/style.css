@@ -78,6 +78,28 @@ body::after {
   animation: rotateGlow 8s linear infinite;
   z-index: 0;
 }
+.form-message {
+  display: none;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.form-message.success {
+  background: rgba(0, 255, 150, 0.15);
+  border: 1px solid rgba(0, 255, 150, 0.4);
+  color: #00ffb3;
+}
+
+.form-message.error {
+  background: rgba(255, 80, 80, 0.15);
+  border: 1px solid rgba(255, 80, 80, 0.4);
+  color: #ff8080;
+}
+
 
 .container * {
   position: relative;
@@ -254,27 +276,40 @@ textarea:focus {
   background-color: #2d2d6b;   /* Dark purple background */
   color: white;                /* White text */
 }
-
+.student-container {
+  width: 900px;
+  max-width: 95%;
+}
 /* ===== TABLE ===== */
 table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 10px;
-  table-layout: fixed;
+  table-layout: auto;
 }
 
 th, td {
-  padding: 10px;
+  padding: 12px,10px;
   text-align: left;
+  vertical-align: middle;
   word-wrap: break-word;
 }
 
 th {
   border-bottom: 2px solid rgba(255,255,255,0.4);
+  white-space: nowrap;
 }
 
 td {
   border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+td:nth-child(1) {
+  white-space: nowrap;
+}
+
+/* Allow Description to wrap nicely */
+td:nth-child(2) {
+  white-space: normal;
 }
 
 tr:hover {
