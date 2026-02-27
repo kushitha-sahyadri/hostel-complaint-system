@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="style.css">
+
+<div class="container form-container">
+  <h2>Submit Complaint</h2>
+
+  <div class="input-group">
+    <input id="category" type="text" placeholder="Category">
+  </div>
+
+  <div class="input-group">
+    <textarea id="description" placeholder="Description"></textarea>
+  </div>
+
+  <div class="input-group">
+    <select id="priority" class="full-select">
+      <option value="Low">Low Priority</option>
+      <option value="Medium">Medium Priority</option>
+      <option value="High">High Priority</option>
+    </select>
+  </div>
+
+  <button onclick="submitComplaint()">Submit Complaint</button>
+
+  <button class="logout-btn" onclick="window.location.href='index.html'">
+    Logout
+  </button>
+</div>
+
+<script src="script.js"></script>

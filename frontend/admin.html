@@ -1,0 +1,52 @@
+<link rel="stylesheet" href="style.css">
+
+<div class="admin-container">
+  <h2>Admin Dashboard</h2>
+
+  <!-- FILTER SECTION -->
+  <div class="filter-section">
+
+    <select id="filterCategory" onchange="applyFilters()">
+      <option value="">All Categories</option>
+    </select>
+
+    <select id="filterStatus" onchange="applyFilters()">
+      <option value="">All Status</option>
+      <option value="Pending">Pending</option>
+      <option value="Resolved">Resolved</option>
+    </select>
+
+    <select id="filterPriority" onchange="applyFilters()">
+      <option value="">All Priority</option>
+      <option value="Low Priority">Low Priority</option>
+      <option value="Medium Priority">Medium Priority</option>
+      <option value="High Priority">High Priority</option>
+    </select>
+
+  </div>
+
+  <!-- TABLE -->
+  <table>
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="complaints"></tbody>
+  </table>
+
+  <button onclick="window.location.href='index.html'" class="logout-btn">
+    Logout
+  </button>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+  loadComplaints();
+</script>
