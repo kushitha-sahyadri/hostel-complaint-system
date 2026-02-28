@@ -1,8 +1,10 @@
 <link rel="stylesheet" href="style.css">
 
 <div class="container form-container">
-  <h2>Register</h2>
+  <h2>Create Account</h2>
+
   <div id="registerMessage" class="form-message"></div>
+
   <div class="input-group">
     <input id="name" type="text" placeholder="Full Name">
   </div>
@@ -16,9 +18,14 @@
   </div>
 
   <div class="input-group">
+    <input id="confirmPassword" type="password" placeholder="Confirm Password">
+  </div>
+
+  <div class="input-group">
     <select id="role" class="full-select">
+      <option value="">Select Role</option>
       <option value="student">Student</option>
-      <option value="admin">Admin</option>
+      
     </select>
   </div>
 

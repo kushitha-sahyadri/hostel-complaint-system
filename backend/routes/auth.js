@@ -5,7 +5,11 @@ const bcrypt = require("bcryptjs");
 router.post("/register", async (req, res) => {
   try {
     const existingUser = await User.findOne({ email: req.body.email });
+const gmailRegex = /^[a-zA-Z0-9._%+-]{3,}@(gmail\.com)$/;
 
+if (!gmailRegex.test(req.body.email)) {
+  return res.status(400).json({ message: "Only Gmail addresses allowed" });
+}
     if (existingUser) {
       return res.status(400).json({ message: "Email already registered" });
     }

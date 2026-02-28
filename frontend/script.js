@@ -4,35 +4,60 @@ let allComplaints = [];
 
 /* ================= REGISTER ================= */
 async function register() {
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  const role = document.getElementById("role").value;
+
+  // 🔹 Validation
+  if (!name || !email || !password || !confirmPassword || !role) {
+    showMessage("All fields are required.", "error");
+    return;
+  }
+
+ const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+if (!gmailRegex.test(email)) {
+  showMessage("Only Gmail addresses are allowed (example@gmail.com).", "error");
+  return;
+}
+
+  if (password.length < 6) {
+    showMessage("Password must be at least 6 characters.", "error");
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    showMessage("Passwords do not match.", "error");
+    return;
+  }
+
   try {
     const response = await fetch(`${API}/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: document.getElementById("name").value,
-        email: document.getElementById("email").value,
-        password: document.getElementById("password").value,
-        role: document.getElementById("role").value
-      })
+      body: JSON.stringify({ name, email, password, role })
     });
 
     const data = await response.json();
 
     if (response.ok) {
-  showMessage("Registration Successful! Redirecting to login...", "success");
+      showMessage("Registration successful! Redirecting...", "success");
 
-  setTimeout(() => {
-    window.location.href = "login.html";
-  }, 2000);
-}else {
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 2000);
+
+    } else {
       showMessage(data.message || "Registration failed", "error");
     }
+
   } catch (error) {
-    console.error(error);
-    alert("Server error");
+    showMessage("Server error. Please try again.", "error");
   }
 }
-
 /* ================= LOGIN ================= */
 async function login() {
   try {
@@ -44,6 +69,20 @@ async function login() {
         password: document.getElementById("password").value
       })
     });
+    const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+
+if (!email || !password) {
+  showLoginMessage("All fields are required.", "error");
+  return;
+}
+
+const gmailRegex = /^[a-zA-Z0-9._%+-]{3,}@(gmail\.com)$/;
+
+if (!gmailRegex.test(email)) {
+  showLoginMessage("Only Gmail addresses are allowed.", "error");
+  return;
+}
 
     const data = await response.json();
     console.log("LOGIN RESPONSE:", data); 
@@ -145,15 +184,27 @@ function displayComplaints(data) {
         <td>${c.priority}</td>
         <td>${c.status}</td>
         <td>
-          ${c.status === "Pending" 
-            ? `<button class="resolve-btn" onclick="updateStatus('${c._id}')">Resolve</button>` 
-            : `<span style="color:lightgreen;font-weight:bold;">Resolved</span>`}
-        </td>
+  ${c.status === "Pending"
+    ? `<span style="color:orange;">Pending</span>`
+    : `<span style="color:lightgreen;">Resolved</span>`}
+</td>
+<td>
+  <button onclick="deleteComplaint('${c._id}')" style="background:#dc2626;color:white;border:none;padding:6px 10px;border-radius:6px;cursor:pointer;">
+    Delete
+  </button>
+</td>
       </tr>
-    `;
+    `
   });
 
   document.getElementById("complaints").innerHTML = rows;
+}
+async function loadComplaints() {
+  const res = await fetch(`${API}/complaints`);
+  allComplaints = await res.json();
+
+  populateCategoryFilter();
+  displayComplaints(allComplaints);
 }
 
 /* ================= UPDATE STATUS ================= */
@@ -207,6 +258,7 @@ function applyFilters() {
 /* ================= LOAD STUDENT COMPLAINTS ================= */
 
 async function loadMyComplaints() {
+
   const res = await fetch(`${API}/complaints`);
   const data = await res.json();
 
@@ -223,9 +275,17 @@ async function loadMyComplaints() {
         <td>${c.description}</td>
         <td>${c.priority}</td>
         <td>
-          ${c.status === "Pending" 
+          ${c.status.toLowerCase() === "pending"
             ? `<span style="color:orange;">Pending</span>`
             : `<span style="color:lightgreen;">Resolved</span>`}
+        </td>
+        <td>
+          ${c.status.toLowerCase() === "pending"
+            ? `<button onclick="deleteComplaint('${c._id}')"
+                 style="background:#dc2626;color:white;border:none;padding:6px 10px;border-radius:6px;cursor:pointer;">
+                 Delete
+               </button>`
+            : ""}
         </td>
       </tr>
     `;
